@@ -7,6 +7,7 @@ export { Chip, chipClasses } from "./Chip";
 export { Disclosure } from "./Disclosure";
 export { Icon } from "./Icon";
 export { CONTROLE, Field, fieldProps, Input } from "./Input";
+export { MarcaLinkedIn } from "./MarcaLinkedIn";
 export { OptionRow } from "./OptionRow";
 export { Select } from "./Select";
 export { Sheet } from "./Sheet";

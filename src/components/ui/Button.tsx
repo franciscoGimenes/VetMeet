@@ -11,7 +11,8 @@ const VARIANTES: Record<ButtonVariant, string> = {
   primary: "bg-primary text-white hover:bg-primary-hover",
   // CTA de destaque: no máximo um por área visível. Texto escuro (branco sobre accent reprova).
   accent: "bg-accent text-text hover:bg-caramel-200",
-  secondary: "border border-border-strong bg-surface text-text hover:bg-background",
+  // Hover visível também sobre card branco: borda e fundo mudam juntos.
+  secondary: "border border-border-strong bg-surface text-text hover:border-primary hover:bg-sage-100",
   ghost: "text-primary hover:bg-primary-soft",
   whatsapp: "bg-whatsapp text-white hover:bg-whatsapp-hover",
   // Ação destrutiva (excluir conta): contorno e texto em error-strong, nunca fundo vermelho.

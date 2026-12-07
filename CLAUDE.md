@@ -98,6 +98,7 @@ reestilizar elementos soltos.
 | error / error-strong | #C8553D / #BC5039 | idem |
 | info / info-strong | #3A7CA5 / #3878A0 | idem |
 | whatsapp / whatsapp-hover | #15803D / #166534 | só o botão de WhatsApp |
+| linkedin | #0A66C2 | só a marca no botão de entrar com LinkedIn |
 | chart | #16846A | marcas de gráfico com uma série (mesmo matiz de primary, com saturação suficiente: validado com a skill dataviz) |
 | primary-dark | #134438 | faixas escuras (chamada para veterinários, rodapé) |
 | sage-100 / sage-200 | #EEF5F1 / #D3E8DE | fundos de seção e blocos de apoio (verde) |
@@ -241,6 +242,7 @@ Só `lucide-react`, sempre pelo componente `Icon` de `src/components/ui`. Tamanh
 traço 2. Use 16px dentro de texto small/caption e 24px em destaques. Sem SVG desenhado à mão
 nos componentes. A lucide 1.x não tem ícones de marca: WhatsApp usa `MessageCircle` e
 Instagram usa `AtSign`, sempre com o nome escrito ao lado.
+Exceção única: o botão de entrar com LinkedIn usa a marca oficial (`MarcaLinkedIn`, token `linkedin`).
 
 ### Marca
 - Símbolo: pata cuja almofada é um pin de localização (pin em `primary`, dedos em `accent`, furo

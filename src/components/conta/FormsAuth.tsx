@@ -9,7 +9,7 @@ import {
   recuperarSenha,
   type EstadoAuth,
 } from "@/app/entrar/actions";
-import { Alerta, Button, ErroCampo, Field, Input, fieldProps } from "@/components/ui";
+import { Alerta, BotaoEnviar, Button, ErroCampo, Field, Input, MarcaLinkedIn, fieldProps } from "@/components/ui";
 import { SENHA_MIN } from "@/lib/senha";
 import { DECLARACAO_CRMV } from "@/lib/termos";
 
@@ -49,9 +49,10 @@ export function Aceite({
 export function BotaoLinkedIn({ children = "Entrar com LinkedIn" }: { children?: ReactNode }) {
   return (
     <form action={entrarComLinkedIn}>
-      <Button type="submit" variant="secondary" block>
+      <BotaoEnviar variant="secondary" block textoCarregando="Abrindo o LinkedIn…">
+        <MarcaLinkedIn />
         {children}
-      </Button>
+      </BotaoEnviar>
     </form>
   );
 }

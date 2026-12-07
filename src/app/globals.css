@@ -36,6 +36,8 @@
   --color-whatsapp: #15803d;
   --color-whatsapp-hover: #166534;
   --color-chart: #16846a;
+  /* Só a marca do LinkedIn no botão de login (5,7:1 sobre surface). */
+  --color-linkedin: #0a66c2;
 
   /* Tons de apoio: fundos de seção e blocos (ver "Distribuição de cor"). */
   --color-primary-dark: #134438;
@@ -140,6 +142,13 @@
 @layer base {
   body {
     @apply bg-background font-sans text-body text-text antialiased;
+  }
+
+  /* O Tailwind 4 tirou a mãozinha dos botões; tudo que é clicável volta a ter. */
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  label:has(> input:not(:disabled)) {
+    cursor: pointer;
   }
 
   /* Foco sempre visível, igual em todo o site. */
