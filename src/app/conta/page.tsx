@@ -2,7 +2,7 @@ import { CircleCheck, CircleOff, CirclePause, ExternalLink, PenSquare } from "lu
 import { redirect } from "next/navigation";
 import { Suspense, type ReactNode } from "react";
 import { alternarPausa, sairDaConta } from "@/app/conta/actions";
-import { ExcluirConta, FotoPerfil } from "@/components/conta/Conta";
+import { ExcluirConta, FotoPerfil, PedirLinkSenha } from "@/components/conta/Conta";
 import { EsqueletoConta } from "@/components/Esqueletos";
 import { Alerta, Badge, Button, ButtonLink, Card, Icon } from "@/components/ui";
 import { etapaDaConta, exigirSessao } from "@/lib/conta";
@@ -106,12 +106,10 @@ async function Conteudo({ searchParams }: { searchParams: SearchParams }) {
       </Secao>
 
       <Secao titulo="Senha">
-        <p className="text-small text-text-muted">
-          Se você entra com o LinkedIn, pode criar uma senha para entrar também com e-mail.
+        <p className="mb-4 text-small text-text-muted">
+          Para trocar ou criar sua senha, enviamos um link para o seu e-mail.
         </p>
-        <ButtonLink href="/conta/nova-senha" variant="secondary" className="mt-4">
-          Alterar senha
-        </ButtonLink>
+        <PedirLinkSenha email={sessao.user.email ?? ""} />
       </Secao>
 
       <Secao titulo="Excluir conta">

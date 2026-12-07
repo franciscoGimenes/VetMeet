@@ -5,6 +5,7 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { createClient } from "@/lib/supabase/server";
 import { PRIVACIDADE_VERSAO, TERMOS_VERSAO } from "@/lib/termos";
 import { mapear, SELECT_VET } from "@/lib/veterinarios";
+import type { AMREntry } from "@supabase/supabase-js";
 
 export const BUCKET_FOTOS = "fotos-veterinarios";
 
@@ -71,4 +72,17 @@ export async function etapaDaConta(sessao: Sessao) {
   let perfil = await getMeuPerfil(sessao);
   if (!perfil && (await reivindicarPerfilDoPreCadastro(sessao))) perfil = await getMeuPerfil(sessao);
   return perfil ? { perfil } : "/conta/perfil";
+}
+
+// Tempo, em segundos, para trocar a senha depois de abrir o link do e-mail.
+const PRAZO_TROCA_SENHA = 15 * 60;
+
+// A sessão veio do link "redefinir senha" há pouco tempo? O `amr` vem dentro
+// do token assinado pelo Supabase: o navegador não consegue forjar.
+export async function veioDoLinkDeSenha({ supabase }: Sessao) {
+  const { data } = await supabase.auth.getClaims();
+  const amr = (data?.claims.amr ?? []) as AMREntry[];
+  const recuperacao = amr.find((item) => item.method === "recovery");
+  if (!recuperacao) return false;
+  return Date.now() / 1000 - recuperacao.timestamp < PRAZO_TROCA_SENHA;
 }

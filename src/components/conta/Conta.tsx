@@ -8,13 +8,15 @@ import {
   excluirConta,
   registrarAceite,
   salvarFoto,
+  enviarLinkSenha,
+  type EstadoLinkSenha,
   type EstadoAceite,
   type EstadoExclusao,
   type EstadoSenha,
 } from "@/app/conta/actions";
 import { Avatar } from "@/components/Avatar";
 import { Aceite, Alerta } from "@/components/conta/FormsAuth";
-import { Button, Field, Icon, Input } from "@/components/ui";
+import { BotaoEnviar, Button, Field, Icon, Input } from "@/components/ui";
 import { SENHA_MIN } from "@/lib/senha";
 import { createClient } from "@/lib/supabase/client";
 import { prepararImagem, TAMANHO_ORIGINAL_MAX } from "@/lib/imagem";
@@ -151,6 +153,26 @@ export function FormNovaSenha() {
       <Button type="submit" block disabled={enviando}>
         {enviando ? "Salvando..." : "Salvar nova senha"}
       </Button>
+    </form>
+  );
+}
+
+export function PedirLinkSenha({ email }: { email: string }) {
+  const [estado, acao] = useActionState<EstadoLinkSenha, FormData>(enviarLinkSenha, {});
+  if (estado.enviado) {
+    return (
+      <Alerta tom="ok">
+        Enviamos um link para <strong className="font-semibold">{email}</strong>. Abra o e-mail neste mesmo
+        navegador para escolher a nova senha.
+      </Alerta>
+    );
+  }
+  return (
+    <form action={acao} className="space-y-4">
+      {estado.erro && <Alerta>{estado.erro}</Alerta>}
+      <BotaoEnviar variant="secondary" textoCarregando="Enviando…">
+        Enviar link para trocar a senha
+      </BotaoEnviar>
     </form>
   );
 }

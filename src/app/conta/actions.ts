@@ -4,7 +4,7 @@ import { updateTag } from "next/cache";
 import { redirect } from "next/navigation";
 import { getCatalogos } from "@/lib/catalogos";
 import { excluirUsuario } from "@/lib/exclusao";
-import { BUCKET_FOTOS, etapaDaConta, exigirSessao, getMeuPerfil } from "@/lib/conta";
+import { BUCKET_FOTOS, etapaDaConta, exigirSessao, getMeuPerfil, veioDoLinkDeSenha } from "@/lib/conta";
 import { TAG_REDE } from "@/lib/posts";
 import { CONTATO_EMAIL } from "@/lib/site";
 import { lerFormularioPerfil, validarPerfil, type DadosPerfil, type ErrosPerfil } from "@/lib/perfil";
@@ -12,6 +12,7 @@ import { SENHA_MIN } from "@/lib/senha";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { PRIVACIDADE_VERSAO, TERMOS_VERSAO } from "@/lib/termos";
 import { TAG_VETERINARIOS } from "@/lib/veterinarios";
+import { urlCallback } from "@/lib/auth";
 
 const FALHA = "Não foi possível salvar agora. Tente novamente em alguns minutos.";
 
@@ -112,14 +113,39 @@ export async function salvarFoto(caminho: string | null) {
   return { ok: true };
 }
 
+export type EstadoLinkSenha = { enviado?: boolean; erro?: string };
+
+// Troca de senha sempre pelo e-mail: manda o link para o endereço da própria
+// conta (nunca um digitado) e volta para /conta/nova-senha.
+export async function enviarLinkSenha(): Promise<EstadoLinkSenha> {
+  const { supabase, user } = await exigirSessao();
+  if (!user.email) return { erro: "Sua conta não tem e-mail cadastrado." };
+
+  const { error } = await supabase.auth.resetPasswordForEmail(user.email, {
+    redirectTo: await urlCallback("/conta/nova-senha"),
+  });
+  if (error) {
+    if (error.code === "over_email_send_rate_limit") {
+      return { erro: "Pedimos muitos e-mails em pouco tempo. Tente de novo daqui a alguns minutos." };
+    }
+    console.error("link de senha:", error.code, error.message);
+    return { erro: "Não foi possível enviar o link agora. Tente novamente em alguns minutos." };
+  }
+  return { enviado: true };
+}
+
 export type EstadoSenha = { erro?: string };
 
 export async function definirSenha(_anterior: EstadoSenha, form: FormData): Promise<EstadoSenha> {
+  const sessao = await exigirSessao();
+  if (!(await veioDoLinkDeSenha(sessao))) {
+    return { erro: "O link expirou. Peça um novo para trocar a senha." };
+  }
+
   const senha = String(form.get("senha") ?? "");
   if (senha.length < SENHA_MIN) return { erro: `Use pelo menos ${SENHA_MIN} caracteres.` };
   if (senha !== form.get("confirmacao")) return { erro: "As duas senhas não são iguais." };
-  const { supabase } = await exigirSessao();
-  const { error } = await supabase.auth.updateUser({ password: senha });
+  const { error } = await sessao.supabase.auth.updateUser({ password: senha });
   if (error) {
     if (error.code === "same_password") return { erro: "A nova senha precisa ser diferente da atual." };
     if (error.code === "weak_password") return { erro: "Senha fraca ou já vazada. Escolha outra." };
