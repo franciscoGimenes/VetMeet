@@ -324,6 +324,13 @@ Use RLS no Supabase:
   usam `FormAcao` (`src/app/admin/FormAcao.tsx`): giro no botão e erro logo abaixo. Demos saem pelo script. Duas travas: `ADMIN_EMAILS` (env) decide quem recebe o link; a tabela `admins` decide quem lê os dados.
 - Veterinário: e-mail e senha (com confirmação de e-mail e recuperação) ou LinkedIn (`linkedin_oidc`, escopos openid profile email). Não existe conta de tutor.
 - Todos os links de e-mail e o LinkedIn voltam para `/auth/callback?next=...` (`urlCallback` em `src/lib/auth.ts`); o Supabase só aceita destinos listados em Authentication > URL Configuration > Redirect URLs.
+- Trocar ou criar senha, mesmo logado, só pelo link do e-mail: em `/conta`, o botão envia o link de
+  redefinição para o e-mail da conta. `/conta/nova-senha` e `definirSenha` só aceitam a troca se a
+  sessão veio desse link há até 15 minutos (`veioDoLinkDeSenha` em `src/lib/conta.ts`, que lê o
+  `amr` "recovery" do token). Não troque por checagem no navegador nem por cookie próprio.
+- Modelos dos e-mails de autenticação em `supabase/templates/` (cópia versionada): o que vale é o
+  que está colado em cada projeto Supabase (Authentication > Emails > Templates; homologação com
+  "[Teste]" no assunto). Mudou o arquivo, cole de novo nos dois projetos.
 - Aceite: no cadastro por e-mail é gravado pelo servidor; quem entra pelo LinkedIn (ou aceitou versão antiga) passa por `/conta/aceite`.
 - Convite da lista de espera: e-mail próprio pela API do Resend (`RESEND_API_KEY`, `EMAIL_REMETENTE`), com link para `/sou-veterinario`.
 - **E-mails pelo Resend**, domínio `vetmeet.app.br` verificado (DKIM, SPF e DMARC no registro.br),
