@@ -1,5 +1,22 @@
 # Deploy do VetMeet (Vercel + Supabase)
 
+## Ambientes
+
+| | Produção | Homologação (testes) |
+|---|---|---|
+| Endereço | `https://vetmeet.app.br` (`www` redireciona) | `https://homolog.vetmeet.app.br` |
+| Branch | `main` | `homologacao` |
+| Supabase | `vetmeet-production` (ref `ntekrxqclkaxzcamfcvg`), sem demos | `vetmeet` (ref `xieishahvlzatkbuppch`), com demos |
+| Vercel | variáveis em *Production* | variáveis em *Preview* (e *Development*) |
+| Buscadores | indexa | `NEXT_PUBLIC_AMBIENTE=homologacao`: faixa "Ambiente de testes", `noindex` e robots fechado |
+
+Fluxo: trabalhe numa branch, faça merge em `homologacao`, teste em
+`homolog.vetmeet.app.br` e, aprovado, faça merge de `homologacao` em `main`.
+Migrations: aplique primeiro na homologação, depois na produção (mesmos arquivos de
+`supabase/migrations`, registrados com a mesma versão nos dois projetos).
+DNS no registro.br: `A @` e `CNAME www` (produção) e `CNAME homolog` (homologação),
+com os valores que a Vercel mostra em Settings → Domains.
+
 ## Visão geral
 
 - **App:** Next.js na Vercel, conectado ao GitHub (cada push na `main` publica).

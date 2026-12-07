@@ -2,11 +2,12 @@ import type { Metadata, Viewport } from "next";
 import { Inter, Plus_Jakarta_Sans } from "next/font/google";
 import Link from "next/link";
 import { Avisos } from "@/components/Avisos";
+import { FaixaHomologacao } from "@/components/FaixaHomologacao";
 import { Logo } from "@/components/Logo";
 import { Rodape } from "@/components/Rodape";
 import { Search } from "lucide-react";
 import { ButtonLink, Icon } from "@/components/ui";
-import { SITE_DESCRICAO, SITE_NOME, SITE_URL } from "@/lib/site";
+import { HOMOLOGACAO, SITE_DESCRICAO, SITE_NOME, SITE_URL } from "@/lib/site";
 import { CORES } from "@/lib/tokens";
 import "./globals.css";
 
@@ -29,8 +30,10 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
     default: "VetMeet: veterinários no Alto Tietê e Zona Leste",
-    template: "%s | VetMeet",
+    // Na homologação a aba mostra que é teste, para não confundir com produção.
+    template: HOMOLOGACAO ? "[Teste] %s | VetMeet" : "%s | VetMeet",
   },
+  robots: HOMOLOGACAO ? { index: false, follow: false } : undefined,
   description: SITE_DESCRICAO,
   applicationName: SITE_NOME,
   openGraph: {
@@ -52,6 +55,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="pt-BR" className={`${inter.variable} ${jakarta.variable} h-full`}>
       <body className="flex min-h-full flex-col">
+        <FaixaHomologacao />
         <header className="border-b border-border bg-surface">
           <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 px-4 sm:px-6">
             <Link href="/" className="inline-flex min-h-11 shrink-0 items-center">
